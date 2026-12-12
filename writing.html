@@ -1,0 +1,35 @@
+---
+layout: page
+title: Writing
+permalink: /writing/
+wide: true
+lede: Essays and research notes.
+description: Essays and research notes by Wenchao Yu.
+---
+{%- include published-posts.html %}
+<div class="sec">
+  <aside class="sec-rail sticky">
+    <p class="rail-note">Longer-form thinking about agents, time series, and reliable machine learning.</p>
+  </aside>
+  <div class="sec-body">
+    {%- if published.size == 0 %}
+    <p class="muted">Nothing here yet.</p>
+    {%- else %}
+    {%- assign groups = published | group_by_exp: "post", "post.date | date: '%Y'" %}
+    {%- for g in groups %}
+    <section class="year-group">
+      <h2 class="year">{{ g.name }}</h2>
+      <ol class="entries">
+        {%- for post in g.items %}
+        <li class="entry">
+          <p class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></p>
+          {%- if post.summary %}<p class="entry-summary">{{ post.summary }}</p>{% endif %}
+          <time class="entry-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d" }}</time>
+        </li>
+        {%- endfor %}
+      </ol>
+    </section>
+    {%- endfor %}
+    {%- endif %}
+  </div>
+</div>

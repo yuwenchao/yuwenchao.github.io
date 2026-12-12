@@ -1,0 +1,97 @@
+<svg viewBox="0 0 760 360" role="img" aria-labelledby="dg-seram-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="dg-seram-t">SERAM. Online, each agent step is encoded, behavior knowledge is retrieved from a behavior graph, and a lightweight estimator-router scores the step and decides whether to screen it alone or escalate it to review or audit by a frozen LLM within a budget. Asynchronously, delayed labels are diagnosed by node, rules and nodes are revised and the light models retrained, and the update is deployed only if it passes validation.</title>
+  <defs>
+    <marker id="dg-seram-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-3)"/></marker>
+    <marker id="dg-seram-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+  </defs>
+
+  <!-- online detection -->
+  <rect class="grp" x="10" y="12" width="740" height="198" rx="10"/>
+  <text class="m" x="24" y="32">ONLINE DETECTION</text>
+  <text class="s" x="736" y="32" text-anchor="end">🔥 updated by self-evolution    ❄️ frozen</text>
+
+  <rect class="box" x="24" y="44" width="208" height="64" rx="8"/>
+  <g class="s" text-anchor="middle">
+    <rect class="box" x="36" y="56" width="30" height="22" rx="4"/><text x="51" y="72">S<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+    <rect class="box" x="76" y="56" width="30" height="22" rx="4"/><text x="91" y="72">S<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+    <text x="128" y="72">···</text>
+    <rect class="key" x="146" y="56" width="30" height="22" rx="4"/><text x="161" y="72">S<tspan baseline-shift="sub" font-size="9">t</tspan></text>
+    <rect class="box dash" x="188" y="56" width="34" height="22" rx="4"/><text x="205" y="72">S<tspan baseline-shift="sub" font-size="9">t+1</tspan></text>
+    <text x="128" y="99">steps of the monitored agent</text>
+  </g>
+  <path class="ln" d="M66 67 H74 M106 67 H112 M176 67 H186"/>
+  <path class="ln" d="M232 78 H258" marker-end="url(#dg-seram-a)"/>
+
+  <rect class="box" x="262" y="56" width="112" height="44" rx="8"/>
+  <text class="t" x="318" y="83" text-anchor="middle">Encode step</text>
+  <text x="368" y="70" text-anchor="end" font-size="11">❄️</text>
+  <path class="ln" d="M374 78 H400" marker-end="url(#dg-seram-a)"/>
+
+  <rect class="key" x="404" y="50" width="168" height="56" rx="8"/>
+  <text class="t" x="488" y="76" text-anchor="middle">Estimator–router</text>
+  <text class="s" x="488" y="94" text-anchor="middle">lightweight models</text>
+  <text x="566" y="65" text-anchor="end" font-size="11">🔥</text>
+  <path class="flow" d="M572 78 H598" marker-end="url(#dg-seram-c)"/>
+
+  <rect class="box" x="602" y="56" width="136" height="44" rx="8"/>
+  <text class="t" x="670" y="83" text-anchor="middle">Anomaly score</text>
+
+  <rect class="box" x="24" y="128" width="208" height="66" rx="8"/>
+  <text class="t" x="38" y="155">Behavior graph</text>
+  <text class="s" x="38" y="175">behaviors and rules</text>
+  <g>
+    <path class="ln" d="M166 176 L180 146 L200 166 L216 142 M180 146 L216 142 M166 176 L200 166"/>
+    <circle class="dot-c" cx="166" cy="176" r="4"/><circle class="dot" cx="180" cy="146" r="4"/><circle class="dot-c" cx="200" cy="166" r="4"/><circle class="dot" cx="216" cy="142" r="4"/>
+  </g>
+  <path class="ln" d="M232 161 H258" marker-end="url(#dg-seram-a)"/>
+
+  <rect class="box" x="262" y="134" width="112" height="54" rx="8"/>
+  <text class="t" x="318" y="158" text-anchor="middle">Retrieve</text>
+  <text class="s" x="318" y="176" text-anchor="middle">top-K nodes</text>
+  <text x="368" y="148" text-anchor="end" font-size="11">🔥</text>
+  <path class="ln" d="M374 150 H388 V94 H400" marker-end="url(#dg-seram-a)"/>
+
+  <!-- analysis levels -->
+  <path class="ln" d="M488 106 V120 M430 120 H546 M430 120 V132 M488 120 V132 M546 120 V132"/>
+  <g class="s" text-anchor="middle">
+    <rect class="box" x="404" y="134" width="52" height="26" rx="13"/><text x="430" y="151">Screen</text>
+    <rect class="box" x="462" y="134" width="52" height="26" rx="13"/><text x="488" y="151">Review</text>
+    <rect class="box" x="520" y="134" width="52" height="26" rx="13"/><text x="546" y="151">Audit</text>
+    <text x="488" y="182">analysis level per step</text>
+  </g>
+  <path class="ln" d="M572 147 H598" marker-end="url(#dg-seram-a)"/>
+
+  <rect class="box" x="602" y="126" width="136" height="58" rx="8"/>
+  <text class="t" x="670" y="150" text-anchor="middle">LLM analysis</text>
+  <text class="s" x="670" y="170" text-anchor="middle">within budget</text>
+  <text x="732" y="140" text-anchor="end" font-size="11">❄️</text>
+  <path class="ln" d="M670 126 V104" marker-end="url(#dg-seram-a)"/>
+
+  <!-- asynchronous self-evolution -->
+  <rect class="grp" x="10" y="232" width="740" height="118" rx="10"/>
+  <text class="m" x="24" y="252">ASYNCHRONOUS SELF-EVOLUTION</text>
+  <text class="s" x="650" y="252" text-anchor="end">deployed only if it passes</text>
+
+  <rect class="box" x="24" y="266" width="140" height="62" rx="8"/>
+  <text class="t" x="94" y="292" text-anchor="middle">Delayed labels</text>
+  <text class="s" x="94" y="311" text-anchor="middle">released in batches</text>
+
+  <rect class="box" x="194" y="266" width="150" height="62" rx="8"/>
+  <text class="t" x="269" y="292" text-anchor="middle">Diagnose</text>
+  <text class="s" x="269" y="311" text-anchor="middle">errors grouped by node</text>
+
+  <rect class="box" x="374" y="266" width="180" height="62" rx="8"/>
+  <text class="t" x="464" y="292" text-anchor="middle">Revise and retrain</text>
+  <text class="s" x="464" y="311" text-anchor="middle">rules, nodes, light models</text>
+
+  <rect class="key" x="584" y="266" width="154" height="62" rx="8"/>
+  <text class="t" x="661" y="292" text-anchor="middle">Validate</text>
+  <text class="s" x="661" y="311" text-anchor="middle">on held-out feedback</text>
+
+  <g marker-end="url(#dg-seram-a)">
+    <path class="ln" d="M164 297 H190"/>
+    <path class="ln" d="M344 297 H370"/>
+    <path class="ln" d="M554 297 H580"/>
+  </g>
+  <path class="flow dash" d="M661 266 V222 H128 V198" marker-end="url(#dg-seram-c)"/>
+</svg>

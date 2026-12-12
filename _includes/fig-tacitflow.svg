@@ -1,0 +1,114 @@
+<svg viewBox="0 0 760 372" role="img" aria-labelledby="dg-tacitflow-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="dg-tacitflow-t">TacitFlow. Offline, expert solutions and their leaderboard ranks are turned into structured workflows of six component types (read, prepare, model, train, evaluate, analyze) and then into a knowledge graph, on which a ranking model is trained in two stages. Online, the agent's current workflow is embedded as a query, candidate edits are proposed around it, the ranking model scores them, edit evaluation keeps the ones that help, and the agent writes its solution from the top-K workflows.</title>
+  <defs>
+    <marker id="dg-tacitflow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-3)"/></marker>
+    <marker id="dg-tacitflow-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+  </defs>
+
+  <!-- ============ offline ============ -->
+  <rect class="grp" x="10" y="12" width="740" height="152" rx="10"/>
+  <text class="m" x="24" y="30">OFFLINE</text>
+
+  <!-- expert solutions: code + leaderboard -->
+  <rect class="box" x="24" y="44" width="162" height="108" rx="8"/>
+  <text class="t" x="105" y="64" text-anchor="middle">Expert solutions</text>
+  <rect class="box" x="46" y="76" width="38" height="30" rx="3"/>
+  <rect class="box" x="38" y="82" width="38" height="30" rx="3"/>
+  <path class="ln" d="M43 91 H66 M47 97 H70 M43 103 H62"/>
+  <text class="s" x="92" y="100" text-anchor="middle">+</text>
+  <rect class="box" x="104" y="94" width="18" height="18"/>
+  <rect class="key" x="122" y="84" width="18" height="28"/>
+  <rect class="box" x="140" y="100" width="18" height="12"/>
+  <g class="s" text-anchor="middle" style="font-size:10px">
+    <text x="113" y="107">2</text><text x="131" y="101">1</text><text x="149" y="110">3</text>
+  </g>
+  <text class="s" x="57" y="132" text-anchor="middle">code</text>
+  <text class="s" x="131" y="132" text-anchor="middle">leaderboard</text>
+
+  <path class="ln" d="M186 98 H232" marker-end="url(#dg-tacitflow-a)"/>
+  <text class="s" x="211" y="90" text-anchor="middle">extract</text>
+
+  <!-- structured workflows of six component types -->
+  <rect class="box" x="236" y="44" width="304" height="108" rx="8"/>
+  <text class="t" x="388" y="64" text-anchor="middle">Structured workflows</text>
+  <g class="s" style="font-size:11px">
+    <circle class="w1" cx="262" cy="80" r="4"/><text x="270" y="84">read</text>
+    <circle class="w2" cx="342" cy="80" r="4"/><text x="350" y="84">prepare</text>
+    <circle class="w3" cx="422" cy="80" r="4"/><text x="430" y="84">model</text>
+    <circle class="w4" cx="262" cy="96" r="4"/><text x="270" y="100">train</text>
+    <circle class="w5" cx="342" cy="96" r="4"/><text x="350" y="100">evaluate</text>
+    <circle class="w6" cx="422" cy="96" r="4"/><text x="430" y="100">analyze</text>
+  </g>
+  <path class="ln" d="M262 120 H402 M262 138 H458"/>
+  <circle class="w1" cx="262" cy="120" r="5"/><circle class="w2" cx="290" cy="120" r="5"/><circle class="w3" cx="318" cy="120" r="5"/><circle class="w4" cx="346" cy="120" r="5"/><circle class="w5" cx="374" cy="120" r="5"/><circle class="w6" cx="402" cy="120" r="5"/>
+  <circle class="w1" cx="262" cy="138" r="5"/><circle class="w2" cx="290" cy="138" r="5"/><circle class="w2" cx="318" cy="138" r="5"/><circle class="w3" cx="346" cy="138" r="5"/><circle class="w4" cx="374" cy="138" r="5"/><circle class="w5" cx="402" cy="138" r="5"/><circle class="w4" cx="430" cy="138" r="5"/><circle class="w5" cx="458" cy="138" r="5"/>
+  <text class="s" x="500" y="133" text-anchor="middle">···</text>
+
+  <path class="ln" d="M540 98 H566" marker-end="url(#dg-tacitflow-a)"/>
+
+  <!-- knowledge graph over the components -->
+  <rect class="key" x="570" y="44" width="166" height="108" rx="8"/>
+  <text class="t" x="653" y="64" text-anchor="middle">Knowledge graph</text>
+  <path class="ln" d="M596 116 L618 90 L640 124 L662 96 L686 120 L708 92 L722 116 M618 90 L662 96 M640 124 L628 140 L686 120 M686 120 L702 140 L722 116 M650 80 L618 90 M650 80 L662 96 M640 124 L662 96 M708 92 L686 120"/>
+  <circle class="w1" cx="596" cy="116" r="5"/><circle class="w2" cx="618" cy="90" r="5"/><circle class="w3" cx="640" cy="124" r="5"/><circle class="w4" cx="662" cy="96" r="5"/><circle class="w5" cx="686" cy="120" r="5"/><circle class="w6" cx="708" cy="92" r="5"/><circle class="w1" cx="722" cy="116" r="5"/><circle class="w3" cx="628" cy="140" r="5"/><circle class="w2" cx="702" cy="140" r="5"/><circle class="w5" cx="650" cy="80" r="5"/>
+
+  <!-- training crosses into the online stage -->
+  <path class="flow" d="M661 152 V216" marker-end="url(#dg-tacitflow-c)"/>
+  <text class="s" x="652" y="181" text-anchor="end">two-stage training, then deploy</text>
+
+  <!-- ============ online ============ -->
+  <rect class="grp" x="10" y="192" width="740" height="170" rx="10"/>
+  <text class="m" x="24" y="210">ONLINE</text>
+
+  <!-- solution -->
+  <rect class="box" x="24" y="220" width="86" height="70" rx="8"/>
+  <rect class="box" x="45" y="230" width="44" height="32" rx="3"/>
+  <path class="ln" d="M45 237 H89 M50 244 H78 M54 250 H82 M50 256 H72"/>
+  <circle class="dot-k" cx="49" cy="233.5" r="1.3"/><circle class="dot-k" cx="53" cy="233.5" r="1.3"/><circle class="dot-k" cx="57" cy="233.5" r="1.3"/>
+  <text class="s" x="67" y="280" text-anchor="middle">solution</text>
+
+  <!-- agent -->
+  <rect class="box" x="136" y="220" width="126" height="70" rx="8"/>
+  <path class="ln" d="M199 230 V225"/><circle class="dot-c" cx="199" cy="223" r="2"/>
+  <rect class="box" x="181" y="237" width="4" height="8" rx="1"/><rect class="box" x="213" y="237" width="4" height="8" rx="1"/>
+  <rect class="box" x="185" y="230" width="28" height="22" rx="6"/>
+  <circle class="dot-c" cx="194" cy="240" r="2.5"/><circle class="dot-c" cx="204" cy="240" r="2.5"/>
+  <path class="ln" d="M195 246 H203"/>
+  <text class="t" x="199" y="276" text-anchor="middle">MLE agent</text>
+
+  <!-- top-K revised workflows, edited steps dashed -->
+  <rect class="box" x="290" y="220" width="192" height="70" rx="8"/>
+  <text class="t" x="386" y="240" text-anchor="middle">Top-K workflows</text>
+  <path class="ln" d="M316 258 H456 M316 276 H456"/>
+  <circle class="w1" cx="316" cy="258" r="5"/><circle class="edit" cx="344" cy="258" r="5"/><circle class="w3" cx="372" cy="258" r="5"/><circle class="w4" cx="400" cy="258" r="5"/><circle class="w5" cx="428" cy="258" r="5"/><circle class="w6" cx="456" cy="258" r="5"/>
+  <circle class="w1" cx="316" cy="276" r="5"/><circle class="w2" cx="344" cy="276" r="5"/><circle class="w3" cx="372" cy="276" r="5"/><circle class="edit" cx="400" cy="276" r="5"/><circle class="w4" cx="428" cy="276" r="5"/><circle class="w5" cx="456" cy="276" r="5"/>
+
+  <!-- ranking model -->
+  <rect class="key" x="586" y="220" width="150" height="70" rx="8"/>
+  <text class="t" x="661" y="240" text-anchor="middle">Ranking model</text>
+  <rect class="dot-k" x="645" y="266" width="7" height="12"/>
+  <rect class="dot-k" x="656" y="258" width="7" height="20"/>
+  <rect class="dot-c" x="667" y="250" width="7" height="28"/>
+  <path class="ln" d="M640 278 H680"/>
+
+  <g marker-end="url(#dg-tacitflow-c)">
+    <path class="flow" d="M586 255 H488"/>
+    <path class="flow" d="M290 255 H268"/>
+    <path class="flow" d="M136 255 H116"/>
+  </g>
+  <text class="s" x="536" y="247" text-anchor="middle">edit evaluation</text>
+
+  <!-- the current workflow becomes the query -->
+  <path class="ln" d="M67 290 V320 H90" marker-end="url(#dg-tacitflow-a)"/>
+  <path class="ln" d="M100 320 H196"/>
+  <circle class="w1" cx="100" cy="320" r="5"/><circle class="w2" cx="124" cy="320" r="5"/><circle class="w3" cx="148" cy="320" r="5"/><circle class="w4" cx="172" cy="320" r="5"/><circle class="w5" cx="196" cy="320" r="5"/>
+  <text class="s" x="148" y="342" text-anchor="middle">current workflow</text>
+  <path class="ln" d="M206 320 H262" marker-end="url(#dg-tacitflow-a)"/>
+
+  <ellipse class="grp" cx="350" cy="320" rx="82" ry="22"/>
+  <path class="ln dash" d="M318 320 L354 311 M318 320 L378 327 M318 320 L394 314"/>
+  <circle class="dot-c" cx="318" cy="320" r="5"/>
+  <circle class="edit" cx="354" cy="311" r="5"/><circle class="edit" cx="378" cy="327" r="5"/><circle class="edit" cx="394" cy="314" r="5"/>
+  <text class="s" x="350" y="355" text-anchor="middle">query and candidate edits in embedding space</text>
+  <path class="ln" d="M432 320 H661 V294" marker-end="url(#dg-tacitflow-a)"/>
+</svg>

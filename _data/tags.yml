@@ -1,0 +1,79 @@
+# Tags: a controlled vocabulary for paper keywords. Rules: lowercase; data types in the
+# plural ("knowledge graphs"); 2–4 tags per paper; prefer an existing tag; add a new one
+# only when at least two papers would use it. `family` is only for organizing this list.
+data:
+  - time series
+  - multimodal data
+  - dynamic networks
+  - attributed networks
+  - knowledge graphs
+  - system logs
+  - text
+  - social media
+  - clinical data
+  - code
+  - audio
+problems:
+  - anomaly detection
+  - forecasting
+  - event prediction
+  - event detection
+  - extreme events
+  - link prediction
+  - community detection
+  - node classification
+  - recommendation
+  - clustering
+  - sentiment analysis
+  - explainability
+  - robustness
+  - privacy
+  - uncertainty
+  - out-of-distribution detection
+  - causal discovery
+  - model routing
+  - code generation
+  - workflow learning
+  - documentation
+  - knowledge integration
+  - procedural knowledge
+  - treatment regimes
+  - sustainability
+  - sponsored search
+methods:
+  - large language models
+  - LLM agents
+  - foundation models
+  - graph neural networks
+  - network embedding
+  - representation learning
+  - autoencoders
+  - contrastive learning
+  - adversarial learning
+  - reinforcement learning
+  - contextual bandits
+  - imitation learning
+  - skill learning
+  - federated learning
+  - personalization
+  - transfer learning
+  - knowledge distillation
+  - prompt tuning
+  - in-context learning
+  - retrieval
+  - inference-time search
+  - sparsification
+  - matrix factorization
+  - recurrent networks
+  - modular networks
+  - multi-task learning
+  - attention
+  - data augmentation
+settings:
+  - machine learning engineering
+  - few-shot learning
+  - online learning
+  - runtime monitoring
+  - unsupervised learning
+  - imperfect demonstrations
+  - survey

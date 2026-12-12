@@ -1,0 +1,73 @@
+# -----------------------------------------------------------------------------
+# wenchao.me — site configuration
+# Things you will actually edit live under `author:` and `nav:`.
+# -----------------------------------------------------------------------------
+title: Wenchao Yu
+description: >-
+  Wenchao Yu is a Senior Research Scientist at Google working on
+  reliable agentic AI, multimodal time-series reasoning, and machine learning
+  for structured data.
+url: "https://wenchao.me"
+baseurl: ""
+lang: en
+timezone: America/Los_Angeles
+repository_url: https://github.com/yuwenchao/yuwenchao.github.io
+
+author:
+  name: Wenchao Yu
+  email: yuwenchao@ucla.edu
+  photo: /assets/img/wenchao.jpg
+  scholar: https://scholar.google.com/citations?user=ijP_JzgAAAAJ
+  github: https://github.com/yuwenchao
+  linkedin: https://www.linkedin.com/in/yuwenchao
+
+# Top navigation. "Writing" is hidden automatically until the first post exists.
+nav:
+  - label: About
+    url: /
+  - label: Research
+    url: /research/
+  - label: Papers
+    url: /publications/
+  - label: Writing
+    url: /writing/
+  - label: CV
+    url: /cv/
+
+# Writing ---------------------------------------------------------------------
+permalink: /writing/:year/:title/
+excerpt_separator: "\n\n"
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+plugins:
+  - jekyll-sitemap
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  # `$$ ... $$` is parsed by kramdown and rendered in the browser by KaTeX
+  # (see assets/js/math.js). Nothing to configure per post.
+  math_engine: mathjax
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+
+# Publication links shown on the site; the title links to `paper`. Code, project and pdf
+# links stay in _data/publications.yml but are hidden for now.
+pub_links: [paper, slides, video]
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - node_modules
+  - .idea
+  - Wenchao_Yu_Academic_Website.html

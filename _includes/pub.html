@@ -1,0 +1,43 @@
+{%- comment -%}
+One publication entry. The paper's topics come from its project.
+  {% include pub.html pub=p %}                       inside a year group
+  {% include pub.html pub=p dated=true %}            standalone list: prints the year in the margin
+  {% include pub.html pub=p summary=true %}          also prints the one-line summary
+  {% include pub.html pub=p tags=true %}             also prints the tags
+{%- endcomment -%}
+{%- assign p = include.pub -%}
+{%- assign proj = site.data.projects | where: "id", p.project | first -%}
+{%- assign ptopics = "" -%}
+{%- if proj -%}
+  {%- assign ptopics = proj.topic -%}
+  {%- for a in proj.also %}{% assign ptopics = ptopics | append: " " | append: a %}{% endfor -%}
+  {%- assign topic = site.data.topics | where: "id", proj.topic | first -%}
+{%- endif -%}
+<li class="pub" id="{{ p.id }}" data-topics="{{ ptopics }}">
+  {%- if include.dated %}<span class="pub-year">{{ p.year }}</span>{% endif %}
+  <div class="pub-main">
+    <p class="pub-title">{% if p.links.paper %}<a href="{{ p.links.paper }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
+    <p class="pub-authors">{{ p.authors | replace: "Wenchao Yu", '<span class="self">Wenchao Yu</span>' }}</p>
+    <p class="pub-meta">
+      <span class="pub-venue">{{ p.venue }}{% if p.note %} · {{ p.note | downcase }}{% endif %}</span>
+      {%- for l in p.links %}
+        {%- unless site.pub_links contains l[0] %}{% continue %}{% endunless %}
+        {%- case l[0] %}
+          {%- when "pdf" %}{% assign label = "PDF" %}
+          {%- when "paper" %}{% assign label = "Paper" %}
+          {%- when "code" %}{% assign label = "Code" %}
+          {%- when "project" %}{% assign label = "Project" %}
+          {%- when "slides" %}{% assign label = "Slides" %}
+          {%- when "video" %}{% assign label = "Video" %}
+          {%- else %}{% assign label = l[0] | capitalize %}
+        {%- endcase %}
+      <a class="pub-link" href="{{ l[1] | relative_url }}">{{ label }}</a>
+      {%- endfor %}
+      {%- if proj and topic %}
+      <a class="pub-topic t-{{ proj.topic }}" href="{{ '/research/' | relative_url }}#{{ proj.id }}" title="{{ proj.name | escape }}">{{ topic.name }}</a>
+      {%- endif %}
+    </p>
+    {%- if include.summary and p.summary %}<p class="pub-summary">{{ p.summary }}</p>{% endif %}
+    {%- if include.tags and p.tags.size > 0 %}<p class="pub-tags">{{ p.tags | join: " · " }}</p>{% endif %}
+  </div>
+</li>

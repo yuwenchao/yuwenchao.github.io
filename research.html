@@ -1,0 +1,81 @@
+---
+layout: page
+title: Research
+permalink: /research/
+wide: true
+class: research
+description: Research of Wenchao Yu, organized by line of work and project, from temporal reasoning and agentic AI to reliable AI, imitation learning, graph learning, and data mining.
+---
+{%- assign pubs = site.data.publications %}
+{%- assign fig = 0 %}
+<div class="sec">
+  <aside class="sec-rail sticky">
+    {%- include graph.html %}
+    <ol class="index" aria-label="Lines of work">
+      {%- for t in site.data.topics %}
+      <li style="--c: var(--t-{{ t.id }})"><a href="#{{ t.id }}"><span class="index-no">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>{{ t.name }}</a></li>
+      {%- endfor %}
+    </ol>
+    <p class="graph-note">Keywords from my papers; drag to turn, click to jump.</p>
+  </aside>
+  <div class="sec-body">
+    {%- for t in site.data.topics %}
+    {%- assign num = forloop.index | prepend: "0" | slice: -2, 2 %}
+    <section class="area" id="{{ t.id }}" data-num="{{ num }}">
+      <span class="sec-no" style="color: var(--t-{{ t.id }})">{{ num }}</span>
+      <h2>{{ t.name }}</h2>
+      <p class="area-lede">{{ t.summary }}</p>
+      {%- assign projs = site.data.projects | where: "topic", t.id %}
+      {%- assign merged = false %}{% if projs.size == 1 %}{% assign merged = true %}{% endif %}
+      {%- for pr in projs %}
+      <article class="project{% if merged %} project--merged{% endif %}" id="{{ pr.id }}">
+        {%- unless merged %}
+        <h3>{{ pr.name }}{% if pr.status == "in progress" %} <span class="status">In progress</span>{% endif %}</h3>
+        {%- endunless %}
+        {%- if pr.also %}
+        <p class="project-meta">Also <span class="also">{% for a in pr.also %}{% assign at = site.data.topics | where: "id", a | first %}<a href="#{{ a }}">{{ at.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</span></p>
+        {%- endif %}
+        {%- if pr.about %}
+        <p class="project-about">{{ pr.about }}</p>
+        {%- elsif merged == false %}
+        <p class="project-lede">{{ pr.lede }}</p>
+        {%- endif %}
+        {%- if pr.diagram %}
+        {%- assign fig = fig | plus: 1 %}
+        {%- assign fp = pubs | where: "id", pr.figure_from | first %}
+        <figure class="area-fig dg" style="--c: var(--t-{{ t.id }})">
+          <div class="dg-scroll">{% include {{ pr.diagram }} %}</div>
+          <figcaption><span class="fig-no">Fig. {{ fig | prepend: "0" | slice: -2, 2 }}</span>Redrawn from {% if fp %}<a href="{{ '/publications/' | relative_url }}#{{ fp.id }}">{{ pr.figure_label | default: fp.title | split: ":" | first }}</a>, {{ fp.venue }}{% else %}{{ pr.figure_label }}{% if pr.figure_venue %}, {{ pr.figure_venue }}{% endif %}{% endif %}</figcaption>
+        </figure>
+        {%- endif %}
+        {%- if pr.impact %}
+        <div class="impact">
+          <span class="label">In practice</span>
+          <p>{{ pr.impact }}</p>
+        </div>
+        {%- endif %}
+        {%- assign papers = pubs | where: "project", pr.id %}
+        {%- if papers.size > 0 %}
+        <div class="area-papers">
+          <span class="label">Papers</span>
+          <ul>
+            {%- for p in papers %}
+            <li><span class="when">{{ p.year }}</span><span class="what"><a href="{{ '/publications/' | relative_url }}#{{ p.id }}">{{ p.title }}</a><span class="venue">{{ p.venue }}</span></span></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endif %}
+      </article>
+      {%- endfor %}
+      {%- assign related = "" %}
+      {%- for pr in site.data.projects %}{% if pr.also contains t.id %}{% assign related = related | append: pr.id | append: " " %}{% endif %}{% endfor %}
+      {%- if related != "" %}
+      <p class="see-also"><span class="label">See also</span>
+        {%- assign rel = related | strip | split: " " %}
+        {%- for rid in rel %}{% assign rp = site.data.projects | where: "id", rid | first %}{% assign siblings = site.data.projects | where: "topic", rp.topic %}{% assign rt = site.data.topics | where: "id", rp.topic | first %}<a href="#{{ rp.id }}">{% if siblings.size == 1 %}{{ rt.name }}{% else %}{{ rp.name }}{% endif %}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+      {%- endif %}
+    </section>
+    {%- endfor %}
+  </div>
+</div>
+<script src="{{ '/assets/js/research.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>

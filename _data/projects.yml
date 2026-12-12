@@ -1,0 +1,132 @@
+# Projects: named research efforts, each with a descriptive name (no code names).
+# One primary topic (`topic`), optional secondary topics (`also`). Every presented paper
+# belongs to exactly one project; a paper with `project: none` is listed on the papers
+# page but not presented on the research page or in the graph.
+# `about` (a short paragraph, shown instead of the one-line `lede`) and `diagram` (an inline
+# SVG in _includes/, redrawn from `figure_from`) are optional. `home: true` puts the project,
+# with its diagram, on the home page.
+- id: temporal-reasoning
+  home: true
+  name: Language-model reasoning over time series
+  topic: temporal
+  also: [agents]
+  status: active
+  lede: Grounding language-model reasoning in temporal signals, context, and reusable prototypes.
+  about: >-
+    A forecast alone rarely settles a decision; people also need to know which pattern the
+    model saw, which outside context mattered, and why it concluded what it did. In this work
+    language models read time series as evidence. TimeCAP has one LLM agent put a series in
+    context before another predicts the event, TimeXL runs prediction, reflection and refinement
+    LLMs over the cases a prototype encoder retrieves, and MetaCaster has an agent build
+    lightweight forecasters from a few examples.
+  diagram: fig-timexl.svg
+  figure_from: timexl
+
+- id: ml-engineering-agents
+  home: true
+  name: Agents for machine learning engineering and coding
+  topic: agents
+  status: active
+  lede: Agents that learn reusable procedures from expert workflows, search the code space at inference time, and keep repository-specific playbooks.
+  about: >-
+    Coding agents can write a training script. What they lack is the tacit procedure behind a
+    strong solution: which steps to try, in what order, and when to revise. TacitFlow turns
+    expert pipelines into workflow graphs and adapts them by retrieval, editing and reranking;
+    SFS searches the code space at inference time with feedback; and repository playbooks keep
+    what an agent has learned about a particular codebase.
+  diagram: fig-tacitflow.svg
+  figure_from: tacitflow
+
+- id: llm-systems
+  name: Routing, retrieval and knowledge integration for language models
+  topic: agents
+  status: active
+  lede: Using search, routing, and structured knowledge to make language-model systems more capable and efficient.
+  about: >-
+    Much of what makes a language-model system useful happens around the model: deciding where
+    to search, which model should answer, and how to add knowledge without overwriting what the
+    model already knows. MixLLM routes each query by expected quality and cost, and InfuserKI
+    adds knowledge-graph facts while limiting interference with existing knowledge.
+
+- id: agent-reliability
+  home: true
+  name: Runtime anomaly detection for LLM agents
+  topic: reliability
+  also: [agents]
+  status: in progress
+  lede: Catching an agent's errors while its trajectory unfolds, and improving the detector from feedback that arrives later.
+  about: >-
+    An agent's mistake rarely stays local; one bad step becomes the premise of the next. A
+    detector therefore has to judge each step from the trajectory so far, and keep improving as
+    tasks and tools change, using feedback that only arrives later. SERAM keeps its LLM frozen
+    and evolves what surrounds it, a behavior graph and the light models that read it,
+    escalating only uncertain steps to the LLM within a budget and deploying an update only
+    after it passes validation.
+  diagram: fig-seram.svg
+  figure_from: seram
+
+- id: robust-private-models
+  name: Robustness, privacy and anomaly detection
+  topic: reliability
+  status: completed
+  lede: Detecting machine-written text and anomalies in logs and sound, protecting contextual privacy, and personalizing federated learning under mixed distributions.
+
+- id: dynamic-networks
+  name: Representation learning for evolving and attributed networks
+  topic: graphs
+  status: completed
+  lede: Online embeddings, temporal factorization and adversarial regularization for dynamic networks, with anomaly detection as the driving application.
+  about: >-
+    Real networks change while they are being modeled. NetWalk updates node embeddings as edges
+    stream in and flags anomalies online; NetRA regularizes an autoencoder adversarially rather
+    than assuming a prior; later models factorize networks over time and attend over node
+    attributes.
+
+- id: robust-gnn
+  name: Robust and explainable graph neural networks
+  topic: graphs
+  status: completed
+  lede: Topology denoising, neural sparsification, and parameterized explanations for graph neural networks.
+
+- id: imitation
+  home: true
+  name: Imitation learning from imperfect demonstrations
+  topic: decisions
+  status: completed
+  lede: Interpretable and robust imitation learning from imperfect, private, and heterogeneous demonstrations.
+  about: >-
+    Clinical demonstrations are rarely clean: some patients recover and some do not, and records
+    cannot leave the hospital. ACIL learns from both outcomes, imitating the treatment
+    trajectories of patients who survived and steering away from those who did not. Later work
+    disentangles the skills inside mixed-quality demonstrations, learns them across institutions
+    without pooling data, and models the causal relations behind each decision.
+  diagram: fig-acil.svg
+  figure_from: acil
+  figure_label: ACIL
+  # In practice: public sources only (press releases, filings, articles). The SAiL link is the
+  # Oct 11, 2026 Wayback snapshot of the NEC Labs project page, which still lists Wenchao as a
+  # team member; by Dec 2026 the live page lists only Haifeng Chen.
+  # Links with hreflang="ja" get a small JA mark.
+  impact: >-
+    I initiated and led the <a href="https://web.archive.org/web/20261011190346/https://www.nec-labs.com/research/data-science-system-security/projects/skill-acquisition-learning-sail/">SAiL</a>
+    (Skill Acquisition Learning) project at NEC Labs. It grew out of the
+    <a href="/publications/#acil">adversarial cooperative model</a>
+    (<a href="/assets/papers/2020-www-acil.pdf">WWW 2020</a>) and learns
+    clinical decisions from experienced practitioners, and with partners in Japan it reached two
+    clinical settings. At Kitahara Rehabilitation Hospital, less experienced staff using it drew
+    up rehabilitation programs 46% more accurately
+    (<a hreflang="ja" href="https://jpn.nec.com/press/202202/20220228_04.html">NEC press release</a>,
+    <a hreflang="ja" href="https://xtech.nikkei.com/atcl/nxt/column/18/00001/06632/">Nikkei xTECH</a>).
+    For diabetes, Renascience
+    <a href="https://www.renascience.co.jp/wp-content/uploads/2023/06/Announcement-of-Conclusion-of-Collaboration-Agreement-with-NEC-Corporation-NEC.pdf">licensed NEC's AI</a>
+    in 2023 and, with Tohoku University, built
+    <a hreflang="ja" href="https://www.renascience.co.jp/pipline/aisolution/diabetes/">DM-SAiL</a>
+    to recommend insulin doses for inpatients whose physicians are not diabetes specialists;
+    <a href="https://www.nature.com/articles/d42473-023-00376-2">Nature Research Custom</a>
+    profiled the work in 2024.
+
+- id: data-mining
+  name: Text mining and deep representations
+  topic: mining
+  status: completed
+  lede: Event detection from phrase networks, sentiment classification, explainable recommendation, and regularized autoencoders for transfer learning and co-clustering.

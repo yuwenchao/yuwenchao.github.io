@@ -1,0 +1,101 @@
+---
+layout: default
+---
+<section class="hero" aria-label="Introduction">
+  <canvas class="hero-canvas" data-network aria-hidden="true"></canvas>
+  <span class="map-tip" hidden></span>
+  <div class="wrap-wide hero-inner">
+    <h1 class="hero-name">{{ page.title }}</h1>
+    <p class="hero-role">{{ page.role }}<span class="hero-sep" aria-hidden="true"> · </span><span class="hero-loc">{{ page.location }}</span></p>
+    <ul class="hero-links" aria-label="Contact">
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13A1.5 1.5 0 0 1 3.5 4Zm.5 3.3V18h16V7.3l-7.4 5.4a1 1 0 0 1-1.2 0L4 7.3ZM18.6 6H5.4L12 10.8 18.6 6Z"/></svg><span>{{ site.author.email | replace: "@", " AT " }}</span></li>
+      <li><a href="{{ site.author.scholar }}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269ZM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z"/></svg><span>Google Scholar</span></a></li>
+    </ul>
+  </div>
+</section>
+<script src="{{ '/assets/js/land-mask.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+<script src="{{ '/assets/js/hero-map.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+<script src="{{ '/assets/js/network.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+
+<div class="wrap-wide">
+<section class="sec sec--first" id="about" aria-labelledby="h-about">
+  <div class="sec-rail">
+    <span class="sec-no">01</span>
+    <h2 id="h-about">About</h2>
+    <img class="portrait" src="{{ site.author.photo | relative_url }}" alt="Portrait of {{ site.author.name }}" width="360" height="360" loading="lazy" decoding="async">
+  </div>
+  <div class="sec-body bio">
+{{ content }}
+  </div>
+</section>
+
+{%- assign work = site.data.projects | where: "home", true %}
+<section class="sec" id="research" aria-labelledby="h-research">
+  <div class="sec-rail">
+    <span class="sec-no">02</span>
+    <h2 id="h-research">Research</h2>
+    {%- include graph.html href="/research/" %}
+    <a class="rail-link" href="{{ '/research/' | relative_url }}">All lines of work</a>
+  </div>
+  <div class="sec-body">
+    <ul class="work-grid">
+      {%- for pr in work %}
+      {%- assign t = site.data.topics | where: "id", pr.topic | first %}
+      <li class="work">
+        <a href="{{ '/research/' | relative_url }}#{{ pr.id }}">
+          <div class="work-fig dg" style="--c: var(--t-{{ pr.topic }})" aria-hidden="true">{% include {{ pr.diagram }} %}</div>
+          <h3>{{ pr.name }}</h3>
+          <p class="work-meta"><span class="t-{{ pr.topic }}">{{ t.name }}</span></p>
+          <p>{{ pr.lede }}</p>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{%- assign pubs = site.data.publications %}
+{%- assign selected = pubs | where: "selected", true %}
+<section class="sec" id="publications" aria-labelledby="h-pubs">
+  <div class="sec-rail">
+    <span class="sec-no">03</span>
+    <h2 id="h-pubs">Publications</h2>
+    <p class="rail-note">Colored by line of work.</p>
+    {%- include pubmap.html %}
+    <a class="rail-link" href="{{ '/publications/' | relative_url }}">All papers</a>
+  </div>
+  <div class="sec-body">
+    <ol class="pubs pubs--dated">
+      {%- for p in selected %}
+      {%- include pub.html pub=p dated=true summary=true %}
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+{%- include published-posts.html %}
+{%- if published.size > 0 %}
+<section class="sec" id="writing" aria-labelledby="h-writing">
+  <div class="sec-rail">
+    <span class="sec-no">04</span>
+    <h2 id="h-writing">Writing</h2>
+    <p class="rail-note">Essays and research notes.</p>
+    <a class="rail-link" href="{{ '/writing/' | relative_url }}">All posts</a>
+  </div>
+  <div class="sec-body">
+    <ol class="entries entries--dated">
+      {%- for post in published limit: 5 %}
+      <li class="entry">
+        <time class="entry-when" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+        <div>
+          <p class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></p>
+          {%- if post.summary %}<p class="entry-summary">{{ post.summary }}</p>{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+{%- endif %}
+</div>
+<script src="{{ '/assets/js/research.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>

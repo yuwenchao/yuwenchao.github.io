@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wenchao.me/sitemap.xml

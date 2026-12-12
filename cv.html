@@ -1,0 +1,96 @@
+---
+layout: page
+title: Curriculum Vitae
+permalink: /cv/
+wide: true
+class: cv
+lede: Senior Research Scientist at Google.
+description: Experience, education, research, patents, and service of Wenchao Yu, Senior Research Scientist at Google.
+---
+<section class="sec">
+  <div class="sec-rail"><span class="sec-no">01</span><h2>Experience</h2></div>
+  <div class="sec-body">
+  <div>
+    <div class="cv-item">
+      <div class="cv-when">2026–</div>
+      <div class="cv-what"><strong>Senior Research Scientist</strong>, Google, Mountain View, CA</div>
+    </div>
+    <div class="cv-item">
+      <div class="cv-when">2019–2026</div>
+      <div class="cv-what"><strong>Researcher / Senior Researcher</strong>, NEC Laboratories America, Princeton, NJ
+        <span class="cv-note">Reliable AI systems that combine agentic LLMs, temporal and multimodal data, structured knowledge, forecasting, and anomaly detection for enterprise decision support; time-series analysis, imitation learning, and graph learning.</span></div>
+    </div>
+    <div class="cv-item">
+      <div class="cv-when">2017, 2018</div>
+      <div class="cv-what"><strong>Research Intern</strong>, NEC Laboratories America, Princeton, NJ
+        <span class="cv-note">Network embedding with adversarial regularization and node attributes.</span></div>
+    </div>
+    <div class="cv-item">
+      <div class="cv-when">2015, 2016</div>
+      <div class="cv-what"><strong>Research Intern</strong>, IBM T. J. Watson Research Center, Yorktown Heights, NY
+        <span class="cv-note">Temporal network modeling and anomaly detection in dynamic networks.</span></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-rail"><span class="sec-no">02</span><h2>Education</h2></div>
+  <div class="sec-body">
+  <div>
+    <div class="cv-item">
+      <div class="cv-when">2019</div>
+      <div class="cv-what"><strong>Ph.D. in Computer Science</strong>, University of California, Los Angeles
+        <span class="cv-note">Advisor: Prof. Wei Wang.</span></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-rail"><span class="sec-no">03</span><h2>Research</h2></div>
+  <div class="sec-body">
+  <ul class="cv-list">
+    {%- for t in site.data.topics %}
+    <li><strong><a href="{{ '/research/' | relative_url }}#{{ t.id }}">{{ t.name }}</a>.</strong> {{ t.summary }}</li>
+    {%- endfor %}
+  </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-rail"><span class="sec-no">04</span><h2>Publications</h2></div>
+  <div class="sec-body">
+  <div>
+    <p>See the <a href="{{ '/publications/' | relative_url }}">full list</a> and <a href="{{ site.author.scholar }}">Google Scholar</a>.</p>
+  </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-rail"><span class="sec-no">05</span><h2>Patents</h2></div>
+  <div class="sec-body">
+  <div>
+    <div class="cv-item"><div class="cv-when">2026</div><div class="cv-what">Tensorized LSTM with Adaptive Shared Memory for Learning Trends in Multivariate Time Series <span class="cv-note">U.S. Patent 12,579,436</span></div></div>
+    <div class="cv-item"><div class="cv-when">2025</div><div class="cv-what">Concept-Conditioned and Pretrained Language Models Based on Time Series to Free-Form Text Description Generation <span class="cv-note">U.S. Patent 12,511,476</span></div></div>
+    <div class="cv-item"><div class="cv-when">2025</div><div class="cv-what">Meta Imitation Learning with Structured Skill Discovery <span class="cv-note">U.S. Patents 12,333,434, 12,346,814, and 12,346,815 (three patents from one family)</span></div></div>
+    <div class="cv-item"><div class="cv-when">2025</div><div class="cv-what">Co-Disentagled Series/Text Multi-Modal Representation Learning for Controllable Generation <span class="cv-note">U.S. Patent 12,205,028</span></div></div>
+    <div class="cv-item"><div class="cv-when">2023</div><div class="cv-what">Self-Attentive Attributed Network Embedding <span class="cv-note">U.S. Patent 11,544,530</span></div></div>
+    <div class="cv-item"><div class="cv-when">2022</div><div class="cv-what">Dynamic Transaction Graph Analysis <span class="cv-note">U.S. Patent 11,496,493</span></div></div>
+    <div class="cv-item"><div class="cv-when">2022</div><div class="cv-what">Deep Network Embedding with Adversarial Regularization <span class="cv-note">U.S. Patent 11,468,262</span></div></div>
+    <div class="cv-item"><div class="cv-when">2022</div><div class="cv-what">Graph-Based Predictive Maintenance <span class="cv-note">U.S. Patent 11,221,617</span></div></div>
+  </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-rail"><span class="sec-no">06</span><h2>Service</h2></div>
+  <div class="sec-body">
+  <div>
+    <div class="cv-item"><div class="cv-when">Senior PC</div><div class="cv-what">AAAI 2025, 2026, and 2027</div></div>
+    <div class="cv-item"><div class="cv-when">Area chair</div><div class="cv-what">ACL Rolling Review, May and October 2026</div></div>
+    <div class="cv-item"><div class="cv-when">Reviewer</div><div class="cv-what">NeurIPS, ICML, ICLR, AISTATS, KDD, AAAI, SIGIR, WSDM, CIKM, ACL Rolling Review, ACM Multimedia, The Web Conference, ECML PKDD, SDM, ICDM, and ICDE
+      <span class="cv-note">Journals: IEEE TPAMI, TNNLS, TKDE, Transactions on Big Data, Transactions on Systems, Man, and Cybernetics, ACM TKDD, Neurocomputing, Computer Networks, The Computer Journal, and World Wide Web Journal.</span></div></div>
+  </div>
+  </div>
+</section>

@@ -1,0 +1,67 @@
+<svg viewBox="0 0 760 296" role="img" aria-labelledby="dg-timexl-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="dg-timexl-t">TimeXL. A prototype-based encoder reads time series together with text and makes a prediction with a case-based explanation, in text and in the series. A prediction LLM, a reflection LLM and a refinement LLM sit on a loop with the encoder: predict from the rationales, check against the ground truth, flag noisy text, and send cleaner text back so the encoder is retrained.</title>
+  <defs>
+    <marker id="dg-timexl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-3)"/></marker>
+    <marker id="dg-timexl-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+  </defs>
+
+  <!-- input: time series and text -->
+  <rect class="box" x="130" y="12" width="200" height="88" rx="8"/>
+  <text class="m" x="230" y="28" text-anchor="middle">MULTIMODAL INPUT</text>
+  <path class="ln" d="M150 36 V80 H222"/>
+  <path class="flow" d="M154 52 l8 -6 l8 4 l8 -9 l8 6 l8 -3 l8 5 l8 -7"/>
+  <path class="ln" style="stroke:var(--ink-2)" d="M154 64 l8 4 l8 -5 l8 3 l8 -4 l8 6 l8 -3 l8 2"/>
+  <path class="ln" d="M154 74 l8 -3 l8 2 l8 -4 l8 3 l8 -2 l8 3 l8 -3"/>
+  <path class="box" d="M252 36 H280 L292 48 V80 H252 Z"/>
+  <path class="ln" d="M280 36 V48 H292 M258 55 H284 M258 61 H284 M258 67 H278 M258 73 H284"/>
+  <text class="s" x="186" y="93" text-anchor="middle">time series</text>
+  <text class="s" x="272" y="93" text-anchor="middle">text</text>
+  <path class="ln" d="M230 100 V119" marker-end="url(#dg-timexl-a)"/>
+
+  <!-- encoder: the left node of the loop -->
+  <rect class="key" x="130" y="124" width="200" height="52" rx="8"/>
+  <text class="t" x="230" y="146" text-anchor="middle">Prototype-based</text>
+  <text class="t" x="230" y="165" text-anchor="middle">explainable encoder</text>
+  <path class="ln" d="M230 176 V197" marker-end="url(#dg-timexl-a)"/>
+
+  <!-- output: one prediction, one case-based explanation in both modalities -->
+  <rect class="box" x="130" y="202" width="200" height="68" rx="8"/>
+  <path class="ln" d="M146 212 V232 H172"/>
+  <path class="ln" d="M148 228 l5 -6 l5 3 l5 -7"/>
+  <path class="flow dash" d="M163 218 l8 -6"/>
+  <text class="t" x="184" y="228">Prediction</text>
+  <rect class="box" x="144" y="242" width="12" height="16" rx="2"/>
+  <path class="ln" d="M147 247 H153 M147 251 H153 M147 255 H151"/>
+  <rect class="key" x="167" y="241" width="8" height="18" rx="2" style="stroke-width:1"/>
+  <path class="ln" d="M160 255 l5 -6 l4 4 l5 -8 l4 6 l4 -3"/>
+  <text class="s" x="188" y="255">case-based explanation</text>
+
+  <!-- the loop: an ellipse centred at (500,150), rx 180, ry 118, nodes at the four compass points -->
+  <rect class="box" x="425" y="14" width="150" height="36" rx="18"/>
+  <text class="t" x="500" y="37" text-anchor="middle">Refinement LLM</text>
+  <rect class="box" x="615" y="132" width="130" height="36" rx="18"/>
+  <text class="t" x="680" y="155" text-anchor="middle">Reflection LLM</text>
+  <rect class="box" x="425" y="250" width="150" height="36" rx="18"/>
+  <text class="t" x="500" y="273" text-anchor="middle">Prediction LLM</text>
+
+  <g marker-end="url(#dg-timexl-c)">
+    <path class="flow" d="M324.4 176 A180 118 0 0 0 415 254"/>
+    <path class="flow" d="M585 254 A180 118 0 0 0 675.6 176"/>
+    <path class="flow" d="M675.6 124 A180 118 0 0 0 585 46"/>
+    <path class="flow" d="M415 46 A180 118 0 0 0 324.4 124"/>
+  </g>
+  <g text-anchor="middle">
+    <circle class="badge" cx="356.8" cy="221.5" r="9"/><text class="n" x="356.8" y="225.5">1</text>
+    <circle class="badge" cx="643.2" cy="221.5" r="9"/><text class="n" x="643.2" y="225.5">2</text>
+    <circle class="badge" cx="643.2" cy="78.5" r="9"/><text class="n" x="643.2" y="82.5">3</text>
+    <circle class="badge" cx="356.8" cy="78.5" r="9"/><text class="n" x="356.8" y="82.5">4</text>
+  </g>
+
+  <!-- what travels along each arc -->
+  <g>
+    <text class="n" x="384" y="118">1</text><text class="s" x="400" y="118">prediction + case-based rationales</text>
+    <text class="n" x="384" y="140">2</text><text class="s" x="400" y="140">checked against the ground truth</text>
+    <text class="n" x="384" y="162">3</text><text class="s" x="400" y="162">feedback that flags noisy text</text>
+    <text class="n" x="384" y="184">4</text><text class="s" x="400" y="184">cleaner text; encoder retrained</text>
+  </g>
+</svg>

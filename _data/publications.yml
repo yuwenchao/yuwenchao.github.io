@@ -1,0 +1,511 @@
+# Publications, newest first. Required: id, title, authors, venue, year, project.
+#
+#   id:        short slug; the anchor on the publications page (wenchao.me/publications/#timexl)
+#   authors:   plain text. "Wenchao Yu" is highlighted automatically.
+#   venue:     short form such as "NeurIPS 2025". Use `note` for "Oral", "To appear", etc.
+#   project:   an id from _data/projects.yml, or `none` for a paper that is listed but not
+#              presented on the research page. The paper's topics come from the project.
+#   tags:      2–4 keywords from _data/tags.yml (only for papers with a project)
+#   selected:  true  → also listed on the home page, where `summary` (one sentence) is shown
+#   links:     any of paper, pdf, code, project, slides, video
+
+
+- id: seram
+  title: "SERAM: Self-Evolving Runtime Anomaly Detection for LLM Agents"
+  authors: "ChengAo Shen, Wenchao Yu, Jingchao Ni, Wei Cheng, Yanchi Liu, Haifeng Chen"
+  venue: "Under submission"
+  year: 2026
+  project: agent-reliability
+  tags: [LLM agents, anomaly detection, retrieval]
+
+- id: tacitflow
+  title: "TacitFlow: Learning Workflow Representations for Tacit-Knowledge-Grounded Machine Learning Engineering Agents"
+  authors: "Yushan Jiang, Wenchao Yu, Minyoung Choe, Dongjin Song, Jingchao Ni, Wei Cheng, Haifeng Chen"
+  venue: "KDD 2026 Workshop on AI Data Scientist"
+  note: "Oral"
+  year: 2026
+  project: ml-engineering-agents
+  tags: [LLM agents, workflow learning, machine learning engineering, retrieval]
+  links:
+    paper: "https://usail-hkust.github.io/aidatasci/assets/papers/tacitflow.pdf"
+  summary: "Represents expert solution pipelines as heterogeneous workflow graphs and adapts them through retrieve–edit–rerank."
+
+- id: metacaster
+  title: "MetaCaster: Meta-Harness-Optimized Agent for End-to-End Few-Shot Learning of Lightweight Time Series Forecasters"
+  authors: "ChengAo Shen, Wenchao Yu, Fangyu Wu, Dongjin Song, Hanghang Tong, Dongsheng Luo, Wei Cheng, Haifeng Chen, Jingchao Ni"
+  venue: "EMNLP 2026"
+  year: 2026
+  project: temporal-reasoning
+  tags: [LLM agents, forecasting, time series, few-shot learning]
+  selected: true
+  links:
+    paper: "https://arxiv.org/abs/2608.23473"
+    code: "https://github.com/D2I-Group/metacaster"
+  summary: "An agent, tuned by a meta-harness, writes its own training data and fits a compact forecaster from a handful of examples."
+
+- id: whack-a-mole
+  title: "Escaping Whack-a-Mole: Optimizing Documentation as Repo-Specific Playbooks for Coding Agents"
+  authors: "Yutong Cheng, Haifeng Chen, Wenchao Yu, Xujiang Zhao, Peng Gao, Wei Cheng"
+  venue: "ICML 2026"
+  year: 2026
+  project: ml-engineering-agents
+  tags: [LLM agents, code generation, documentation]
+  links:
+    paper: "https://proceedings.mlr.press/v306/cheng26c.html"
+    code: "https://github.com/ccsnow127/docsearch"
+
+- id: deepsieve
+  title: "DeepSieve: Information Sieving via LLM-as-a-Knowledge-Router"
+  authors: "Minghao Guo, Qingcheng Zeng, Xujiang Zhao, Yanchi Liu, Wenchao Yu, Mengnan Du, Haifeng Chen, Wei Cheng"
+  venue: "Findings of EACL 2026"
+  year: 2026
+  project: llm-systems
+  tags: [large language models, retrieval, model routing]
+
+- id: procedural-graph-extraction
+  title: "Multi-Agent Procedural Graph Extraction with Structural and Logical Refinement"
+  authors: "Wangyang Ying, Yanchi Liu, Xujiang Zhao, Wei Cheng, Zhengzhang Chen, Wenchao Yu, Yanjie Fu, Haifeng Chen"
+  venue: "Findings of EACL 2026"
+  year: 2026
+  project: llm-systems
+  tags: [LLM agents, procedural knowledge, knowledge graphs]
+
+- id: timexl
+  title: "TimeXL: Explainable Multi-modal Time Series Prediction with LLM-in-the-Loop"
+  authors: "Yushan Jiang, Wenchao Yu, Geon Lee, Dongjin Song, Kijung Shin, Wei Cheng, Yanchi Liu, Haifeng Chen"
+  venue: "NeurIPS 2025"
+  year: 2025
+  project: temporal-reasoning
+  tags: [time series, multimodal data, large language models, explainability]
+  selected: true
+  links:
+    paper: "https://arxiv.org/abs/2503.01013"
+  summary: "Three LLMs take turns on a prototype encoder's prediction: one predicts, one checks it against the truth, one rewrites the text the encoder learns from."
+
+- id: multimodal-view-forecasting
+  title: "Multi-Modal View Enhanced Large Vision Models for Long-Term Time Series Forecasting"
+  authors: "ChengAo Shen, Wenchao Yu, Ziming Zhao, Dongjin Song, Wei Cheng, Haifeng Chen, Jingchao Ni"
+  venue: "NeurIPS 2025"
+  year: 2025
+  project: temporal-reasoning
+  tags: [time series, multimodal data, forecasting, foundation models]
+  links:
+    paper: "https://arxiv.org/abs/2505.24003"
+  summary: "A series drawn as an image can be forecast by a large vision model, which leans toward periodic patterns; trend–seasonal decomposition turns that bias into an advantage."
+
+- id: human-texts-outliers
+  title: "Human Texts Are Outliers: Detecting LLM-generated Texts via Out-of-distribution Detection"
+  authors: "Cong Zeng, Shengkun Tang, Yuanzhou Chen, Zhiqiang Shen, Wenchao Yu, Xujiang Zhao, Haifeng Chen, Wei Cheng, Zhiqiang Xu"
+  venue: "NeurIPS 2025"
+  year: 2025
+  project: robust-private-models
+  tags: [large language models, out-of-distribution detection, text]
+
+- id: xtime
+  title: "xTime: Extreme Event Prediction with Hierarchical Knowledge Distillation and Expert Fusion"
+  authors: "Quan Li, Wenchao Yu, Suhang Wang, Minhua Lin, Lingwei Chen, Wei Cheng, Haifeng Chen"
+  venue: "ICDM 2025"
+  year: 2025
+  project: temporal-reasoning
+  tags: [time series, extreme events, event prediction, knowledge distillation]
+  links:
+    paper: "https://arxiv.org/abs/2510.20651"
+  summary: "Transfers knowledge from more common events to improve prediction of rare, high-impact events."
+
+- id: mts-survey
+  title: "Multi-modal Time Series Analysis: A Tutorial and Survey"
+  authors: "Yushan Jiang, Kanghui Ning, Zijie Pan, Xuyang Shen, Jingchao Ni, Wenchao Yu, Anderson Schneider, Haifeng Chen, Yuriy Nevmyvaka, Dongjin Song"
+  venue: "KDD 2025"
+  year: 2025
+  project: temporal-reasoning
+  tags: [time series, multimodal data, survey]
+
+- id: timecap
+  title: "TimeCAP: Learning to Contextualize, Augment, and Predict Time Series Events with Large Language Model Agents"
+  authors: "Geon Lee, Wenchao Yu, Kijung Shin, Wei Cheng, Haifeng Chen"
+  venue: "AAAI 2025"
+  year: 2025
+  project: temporal-reasoning
+  tags: [time series, LLM agents, event prediction, in-context learning]
+  selected: true
+  links:
+    paper: "https://arxiv.org/abs/2502.11418"
+    code: "https://github.com/geon0325/TimeCAP"
+  summary: "Before an event is predicted, one LLM agent describes what the series and its context show; a second predicts from that description and from examples a multimodal encoder retrieves."
+
+- id: sfs
+  title: "SFS: Smarter Code Space Search Improves LLM Inference Scaling"
+  authors: "Jonathan Light, Yue Wu, Yiyou Sun, Wenchao Yu, Yanchi Liu, Xujiang Zhao, Ziniu Hu, Haifeng Chen, Wei Cheng"
+  venue: "ICLR 2025"
+  year: 2025
+  project: ml-engineering-agents
+  tags: [large language models, code generation, inference-time search]
+  links:
+    paper: "https://openreview.net/pdf?id=MCHuGOkExF"
+    code: "https://github.com/codespace-optimization/sfs"
+  summary: "Improves inference-time code search by increasing solution diversity and using feedback more efficiently."
+
+- id: mixllm
+  title: "MixLLM: Dynamic Routing in Mixed Large Language Models"
+  authors: "Xinyuan Wang, Yanchi Liu, Wei Cheng, Xujiang Zhao, Zhengzhang Chen, Wenchao Yu, Yanjie Fu, Haifeng Chen"
+  venue: "NAACL 2025"
+  year: 2025
+  project: llm-systems
+  tags: [large language models, model routing, online learning]
+  links:
+    paper: "https://aclanthology.org/2025.naacl-long.545/"
+
+- id: prompt-position
+  title: "Position Really Matters: Towards a Holistic Approach for Prompt Tuning"
+  authors: "Xianjun Yang, Wei Cheng, Xujiang Zhao, Wenchao Yu, Linda Ruth Petzold, Haifeng Chen"
+  venue: "Findings of NAACL 2025"
+  year: 2025
+  project: llm-systems
+  tags: [large language models, prompt tuning]
+
+- id: tsla
+  title: "TSLA: A Multi-Task Time Series Language Model"
+  authors: "Liri Fang, Yuncong Chen, Wenchao Yu, Yanchi Liu, Lu-An Tang, Vetle I. Torvik, Haifeng Chen"
+  venue: "ICASSP 2025"
+  year: 2025
+  project: none
+
+- id: infuserki
+  title: "InfuserKI: Enhancing Large Language Models with Knowledge Graphs via Infuser-Guided Knowledge Integration"
+  authors: "Fali Wang, Runxue Bao, Suhang Wang, Wenchao Yu, Yanchi Liu, Wei Cheng, Haifeng Chen"
+  venue: "Findings of EMNLP 2024"
+  year: 2024
+  project: llm-systems
+  tags: [large language models, knowledge graphs, knowledge integration]
+  links:
+    paper: "https://aclanthology.org/2024.findings-emnlp.209/"
+  summary: "Integrates knowledge graphs into language models while reducing destructive interference with existing knowledge."
+
+- id: contextual-privacy
+  title: "Large Language Models Can Be Contextual Privacy Protection Learners"
+  authors: "Yijia Xiao, Yiqiao Jin, Yushi Bai, Yue Wu, Xianjun Yang, Xiao Luo, Wenchao Yu, Xujiang Zhao, Yanchi Liu, Quanquan Gu, Haifeng Chen, Wei Wang, Wei Cheng"
+  venue: "EMNLP 2024"
+  year: 2024
+  project: robust-private-models
+  tags: [large language models, privacy]
+
+- id: pail
+  title: "PAIL: Performance Based Adversarial Imitation Learning Engine for Carbon Neutral Optimization"
+  authors: "Yuyang Ye, Lu-An Tang, Haoyu Wang, Runlong Yu, Wenchao Yu, Erhu He, Haifeng Chen, Hui Xiong"
+  venue: "KDD 2024"
+  year: 2024
+  project: imitation
+  tags: [imitation learning, adversarial learning, sustainability]
+
+- id: dynamic-causal-il
+  title: "Interpretable Imitation Learning with Dynamic Causal Relations"
+  authors: "Tianxiang Zhao, Wenchao Yu, Suhang Wang, Lu Wang, Xiang Zhang, Yuncong Chen, Yanchi Liu, Wei Cheng, Haifeng Chen"
+  venue: "WSDM 2024"
+  year: 2024
+  project: imitation
+  tags: [imitation learning, causal discovery, explainability, clinical data]
+
+- id: inductive-gnn-explanations
+  title: "Towards Inductive and Efficient Explanations for Graph Neural Networks"
+  authors: "Dongsheng Luo, Tianxiang Zhao, Wei Cheng, Dongkuan Xu, Feng Han, Wenchao Yu, Xiao Liu, Haifeng Chen, Xiang Zhang"
+  venue: "IEEE TPAMI 2024"
+  year: 2024
+  project: robust-gnn
+  tags: [graph neural networks, explainability]
+
+- id: skill-disentanglement
+  title: "Skill Disentanglement for Imitation Learning from Suboptimal Demonstrations"
+  authors: "Tianxiang Zhao, Wenchao Yu, Suhang Wang, Lu Wang, Xiang Zhang, Yuncong Chen, Yanchi Liu, Wei Cheng, Haifeng Chen"
+  venue: "KDD 2023"
+  year: 2023
+  project: imitation
+  tags: [imitation learning, skill learning, imperfect demonstrations]
+  summary: "Learns from suboptimal demonstrations by disentangling the skills behind them, so the imitator keeps what was done well."
+
+- id: fedskill
+  title: "FedSkill: Privacy Preserved Interpretable Skill Learning via Imitation"
+  authors: "Yushan Jiang, Wenchao Yu, Dongjin Song, Lu Wang, Wei Cheng, Haifeng Chen"
+  venue: "KDD 2023"
+  year: 2023
+  project: imitation
+  tags: [imitation learning, skill learning, federated learning, privacy]
+
+- id: personalized-fl
+  title: "Personalized Federated Learning under Mixture of Distributions"
+  authors: "Yue Wu, Shuaicheng Zhang, Wenchao Yu, Yanchi Liu, Quanquan Gu, Dawei Zhou, Haifeng Chen, Wei Cheng"
+  venue: "ICML 2023"
+  year: 2023
+  project: robust-private-models
+  tags: [federated learning, personalization]
+
+- id: ts-contrastive
+  title: "Time Series Contrastive Learning with Information-Aware Augmentations"
+  authors: "Dongsheng Luo, Wei Cheng, Yingheng Wang, Dongkuan Xu, Jingchao Ni, Wenchao Yu, Xuchao Zhang, Yanchi Liu, Yuncong Chen, Haifeng Chen, Xiang Zhang"
+  venue: "AAAI 2023"
+  year: 2023
+  project: none
+
+- id: interpretable-skill-dtr
+  title: "Interpretable Skill Learning for Dynamic Treatment Regimes through Imitation"
+  authors: "Yushan Jiang, Wenchao Yu, Dongjin Song, Wei Cheng, Haifeng Chen"
+  venue: "CISS 2023"
+  year: 2023
+  project: imitation
+  tags: [imitation learning, skill learning, treatment regimes, clinical data]
+
+- id: glad
+  title: "GLAD: Content-Aware Dynamic Graphs for Log Anomaly Detection"
+  authors: "Yufei Li, Yanchi Liu, Haoyu Wang, Zhengzhang Chen, Wei Cheng, Yuncong Chen, Wenchao Yu, Haifeng Chen, Cong Liu"
+  venue: "ICKG 2023"
+  year: 2023
+  project: robust-private-models
+  tags: [anomaly detection, system logs, dynamic networks, graph neural networks]
+
+- id: modular-fl
+  title: "Personalized Federated Learning via Heterogeneous Modular Networks"
+  authors: "Tianchun Wang, Wei Cheng, Dongsheng Luo, Wenchao Yu, Jingchao Ni, Liang Tong, Haifeng Chen, Xiang Zhang"
+  venue: "ICDM 2022"
+  year: 2022
+  project: robust-private-models
+  tags: [federated learning, personalization, modular networks]
+
+- id: seed
+  title: "SEED: Sound Event Early Detection via Evidential Uncertainty"
+  authors: "Xujiang Zhao, Xuchao Zhang, Wei Cheng, Wenchao Yu, Yuncong Chen, Haifeng Chen, Feng Chen"
+  venue: "ICASSP 2022"
+  year: 2022
+  project: robust-private-models
+  tags: [audio, event detection, uncertainty]
+
+- id: learning-to-drop
+  title: "Learning to Drop: Robust Graph Neural Network via Topological Denoising"
+  authors: "Dongsheng Luo, Wei Cheng, Wenchao Yu, Bo Zong, Jingchao Ni, Haifeng Chen, Xiang Zhang"
+  venue: "WSDM 2021"
+  year: 2021
+  project: robust-gnn
+  tags: [graph neural networks, robustness, sparsification]
+
+- id: multitask-recurrent-modular
+  title: "Multi-Task Recurrent Modular Networks"
+  authors: "Dongkuan Xu, Wei Cheng, Xin Dong, Bo Zong, Wenchao Yu, Jingchao Ni, Dongjin Song, Xuchao Zhang, Haifeng Chen, Xiang Zhang"
+  venue: "AAAI 2021"
+  year: 2021
+  project: none
+
+- id: robust-dnn-regularization
+  title: "Towards Robustness of Deep Neural Networks via Regularization"
+  authors: "Yao Li, Martin Renqiang Min, Thomas Lee, Wenchao Yu, Erik Kruus, Wei Wang, Cho-Jui Hsieh"
+  venue: "ICCV 2021"
+  year: 2021
+  project: robust-private-models
+  tags: [robustness, adversarial learning]
+
+- id: poi-recommendation
+  title: "You Are What and Where You Are: Graph Enhanced Attention Network for Explainable POI Recommendation"
+  authors: "Zeyu Li, Wei Cheng, Haiqi Xiao, Wenchao Yu, Haifeng Chen, Wei Wang"
+  venue: "CIKM 2021"
+  year: 2021
+  project: data-mining
+  tags: [recommendation, graph neural networks, attention, explainability]
+
+- id: aspect-sentiment-rl
+  title: "Aspect-based Sentiment Classification via Reinforcement Learning"
+  authors: "Lichen Wang, Bo Zong, Yunyu Liu, Can Qin, Wei Cheng, Wenchao Yu, Xuchao Zhang, Haifeng Chen, Yun Fu"
+  venue: "ICDM 2021"
+  year: 2021
+  project: data-mining
+  tags: [sentiment analysis, reinforcement learning, text]
+
+- id: hierarchical-il-bandits
+  title: "Hierarchical Imitation Learning with Contextual Bandits for Dynamic Treatment Regimes"
+  authors: "Lu Wang, Wenchao Yu, Wei Cheng, Bo Zong, Haifeng Chen"
+  venue: "ICML 2021 Workshop on Reinforcement Learning for Real Life"
+  year: 2021
+  project: imitation
+  tags: [imitation learning, contextual bandits, treatment regimes]
+
+- id: parameterized-explainer
+  title: "Parameterized Explainer for Graph Neural Network"
+  authors: "Dongsheng Luo, Wei Cheng, Dongkuan Xu, Wenchao Yu, Bo Zong, Haifeng Chen, Xiang Zhang"
+  venue: "NeurIPS 2020"
+  year: 2020
+  project: robust-gnn
+  tags: [graph neural networks, explainability]
+  summary: "A parameterized explainer that learns to explain GNN predictions inductively instead of one instance at a time."
+
+- id: neural-sparsification
+  title: "Robust Graph Representation Learning via Neural Sparsification"
+  authors: "Cheng Zheng, Bo Zong, Wei Cheng, Dongjin Song, Jingchao Ni, Wenchao Yu, Haifeng Chen, Wei Wang"
+  venue: "ICML 2020"
+  year: 2020
+  project: robust-gnn
+  tags: [graph neural networks, robustness, sparsification]
+
+- id: graph-objects
+  title: "Inductive and Unsupervised Representation Learning on Graph Structured Objects"
+  authors: "Lichen Wang, Bo Zong, Qianqian Ma, Wei Cheng, Jingchao Ni, Wenchao Yu, Yanchi Liu, Dongjin Song, Haifeng Chen, Yun Fu"
+  venue: "ICLR 2020"
+  year: 2020
+  project: robust-gnn
+  tags: [graph neural networks, representation learning, unsupervised learning]
+
+- id: acil
+  title: "Adversarial Cooperative Imitation Learning for Dynamic Treatment Regimes"
+  authors: "Lu Wang, Wenchao Yu, Xiaofeng He, Wei Cheng, Martin Renqiang Ren, Wei Wang, Bo Zong, Haifeng Chen, Hongyuan Zha"
+  venue: "WWW 2020"
+  year: 2020
+  project: imitation
+  tags: [imitation learning, adversarial learning, treatment regimes, clinical data]
+  selected: true
+  links:
+    paper: "https://dl.acm.org/doi/10.1145/3366423.3380248"
+  summary: "Treatment policies learned from both outcomes: imitate the trajectories of patients who survived, steer away from those who did not."
+
+- id: tensorized-lstm
+  title: "Tensorized LSTM with Adaptive Shared Memory for Learning Trends in Multivariate Time Series"
+  authors: "Dongkuan Xu, Wei Cheng, Bo Zong, Dongjin Song, Jingchao Ni, Wenchao Yu, Yanchi Liu, Haifeng Chen, Xiang Zhang"
+  venue: "AAAI 2020"
+  year: 2020
+  project: none
+
+- id: temporal-graph-sparsification
+  title: "Node Classification in Temporal Graphs through Stochastic Sparsification and Temporal Structural Convolution"
+  authors: "Cheng Zheng, Bo Zong, Wei Cheng, Dongjin Song, Jingchao Ni, Wenchao Yu, Haifeng Chen, Wei Wang"
+  venue: "ECML PKDD 2020"
+  year: 2020
+  project: robust-gnn
+  tags: [graph neural networks, dynamic networks, node classification, sparsification]
+
+- id: self-attentive-embedding
+  title: "Self-Attentive Attributed Network Embedding through Adversarial Learning"
+  authors: "Wenchao Yu, Wei Cheng, Charu C. Aggarwal, Bo Zong, Haifeng Chen, Wei Wang"
+  venue: "ICDM 2019"
+  year: 2019
+  project: dynamic-networks
+  tags: [network embedding, attributed networks, adversarial learning, attention]
+
+- id: graph-denoising-policy
+  title: "Learning Robust Representations with Graph Denoising Policy Network"
+  authors: "Lu Wang, Wenchao Yu, Wei Wang, Wei Cheng, Wei Zhang, Hongyuan Zha, Xiaofeng He, Haifeng Chen"
+  venue: "ICDM 2019"
+  year: 2019
+  project: robust-gnn
+  tags: [graph neural networks, robustness, reinforcement learning]
+
+- id: knowledge-bases
+  title: "Universal Representation Learning of Knowledge Bases by Jointly Embedding Instances and Ontological Concepts"
+  authors: "Junheng Hao, Muhao Chen, Wenchao Yu, Yizhou Sun, Wei Wang"
+  venue: "KDD 2019"
+  year: 2019
+  project: dynamic-networks
+  tags: [knowledge graphs, representation learning]
+
+- id: deep-co-clustering
+  title: "Deep Co-Clustering"
+  authors: "Dongkuan Xu, Wei Cheng, Bo Zong, Jingchao Ni, Dongjin Song, Wenchao Yu, Yuncong Chen, Haifeng Chen, Xiang Zhang"
+  venue: "SDM 2019"
+  year: 2019
+  project: data-mining
+  tags: [clustering, autoencoders, representation learning]
+
+- id: social-media-crime
+  title: "The Relationship Between Social Media Data and Crime Rates in the United States"
+  authors: "Yan Wang, Wenchao Yu, Sam Liu, Sean D. Young"
+  venue: "Social Media + Society 2019"
+  year: 2019
+  project: none
+
+- id: netra
+  title: "Learning Deep Network Representations with Adversarially Regularized Autoencoders"
+  authors: "Wenchao Yu, Cheng Zheng, Wei Cheng, Charu C. Aggarwal, Dongjin Song, Bo Zong, Haifeng Chen, Wei Wang"
+  venue: "KDD 2018"
+  year: 2018
+  project: dynamic-networks
+  tags: [network embedding, autoencoders, adversarial learning]
+  selected: true
+  links:
+    paper: "https://dl.acm.org/doi/10.1145/3219819.3220000"
+    pdf: "/assets/papers/2018-kdd-netra.pdf"
+  summary: "Network embeddings without a hand-picked prior, from an autoencoder over random walks that is regularized adversarially."
+
+- id: netwalk
+  title: "NetWalk: A Flexible Deep Embedding Approach for Anomaly Detection in Dynamic Networks"
+  authors: "Wenchao Yu, Wei Cheng, Charu C. Aggarwal, Kai Zhang, Haifeng Chen, Wei Wang"
+  venue: "KDD 2018"
+  year: 2018
+  project: dynamic-networks
+  tags: [dynamic networks, anomaly detection, network embedding, online learning]
+  selected: true
+  links:
+    paper: "https://dl.acm.org/doi/10.1145/3219819.3220024"
+  summary: "Embeddings that update as edges stream in, so anomalies in a changing network are caught online."
+
+- id: co-evolution
+  title: "Modeling Co-Evolution Across Multiple Networks"
+  authors: "Wenchao Yu, Charu C. Aggarwal, Wei Wang"
+  venue: "SDM 2018"
+  year: 2018
+  project: dynamic-networks
+  tags: [dynamic networks, matrix factorization, link prediction, community detection]
+
+- id: link-prediction
+  title: "Link Prediction with Spatial and Temporal Consistency in Dynamic Networks"
+  authors: "Wenchao Yu, Wei Cheng, Charu C. Aggarwal, Haifeng Chen, Wei Wang"
+  venue: "IJCAI 2017"
+  year: 2017
+  project: dynamic-networks
+  tags: [dynamic networks, link prediction]
+
+- id: temporally-factorized
+  title: "Temporally Factorized Network Modeling for Evolutionary Network Analysis"
+  authors: "Wenchao Yu, Charu C. Aggarwal, Wei Wang"
+  venue: "WSDM 2017"
+  year: 2017
+  project: dynamic-networks
+  tags: [dynamic networks, matrix factorization, link prediction, anomaly detection]
+
+- id: phrase-network
+  title: "Event Detection and Summarization Using Phrase Network"
+  authors: "Sara Melvin, Wenchao Yu, Peng Ju, Sean Young, Wei Wang"
+  venue: "ECML PKDD 2017"
+  year: 2017
+  project: data-mining
+  tags: [event detection, text, social media]
+
+- id: hiv-social-media
+  title: "Toward Automating HIV Identification: Machine Learning for Rapid Identification of HIV-Related Social Media Data"
+  authors: "Sean D. Young, Wenchao Yu, Wei Wang"
+  venue: "Journal of Acquired Immune Deficiency Syndromes 2017"
+  year: 2017
+  project: none
+
+- id: max-intensity
+  title: "Max-Intensity: Detecting Competitive Advertiser Communities in Sponsored Search Market"
+  authors: "Wenchao Yu, Ariyam Das, Justin Wood, Wei Wang, Carlo Zaniolo, Ping Luo"
+  venue: "ICDM 2015"
+  year: 2015
+  project: dynamic-networks
+  tags: [community detection, sponsored search]
+
+- id: elm-deep-representations
+  title: "Learning Deep Representations via Extreme Learning Machines"
+  authors: "Wenchao Yu, Fuzhen Zhuang, Qing He, Zhongzhi Shi"
+  venue: "Neurocomputing 2015"
+  year: 2015
+  project: none
+
+- id: consensus-autoencoders
+  title: "Transfer Learning with Multiple Sources via Consensus Regularized Autoencoders"
+  authors: "Fuzhen Zhuang, Xiaohu Cheng, Sinno Jialin Pan, Wenchao Yu, Qing He, Zhongzhi Shi"
+  venue: "ECML PKDD 2014"
+  year: 2014
+  project: data-mining
+  tags: [transfer learning, autoencoders]
+
+- id: autoencoder-regularization
+  title: "Embedding with Autoencoder Regularization"
+  authors: "Wenchao Yu, Guangxiang Zeng, Ping Luo, Fuzhen Zhuang, Qing He, Zhongzhi Shi"
+  venue: "ECML PKDD 2013"
+  year: 2013
+  project: data-mining
+  tags: [representation learning, autoencoders]

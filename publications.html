@@ -1,0 +1,39 @@
+---
+layout: page
+title: Publications
+permalink: /publications/
+wide: true
+description: Papers by Wenchao Yu on agentic AI, time series, reliable AI, graph learning, imitation learning, and data mining.
+---
+{%- assign pubs = site.data.publications %}
+<div class="sec">
+  <aside class="sec-rail sticky">
+    {%- include pubmap.html %}
+    <nav class="facets" aria-label="Filter by topic" hidden>
+      <button type="button" class="facet" data-topic="all" aria-pressed="true"><span class="facet-dot"></span>All <span class="count">{{ pubs.size }}</span></button>
+      {%- for t in site.data.topics %}
+      {%- assign n = 0 %}
+      {%- for p in pubs %}
+        {%- assign proj = site.data.projects | where: "id", p.project | first %}
+        {%- if proj %}{% if proj.topic == t.id or proj.also contains t.id %}{% assign n = n | plus: 1 %}{% endif %}{% endif %}
+      {%- endfor %}
+      <button type="button" class="facet t-{{ t.id }}" data-topic="{{ t.id }}" aria-pressed="false"><span class="facet-dot"></span>{{ t.name }} <span class="count">{{ n }}</span></button>
+      {%- endfor %}
+    </nav>
+    <a class="rail-link" href="{{ site.author.scholar }}">Google Scholar</a>
+  </aside>
+  <div class="sec-body">
+    {%- assign groups = pubs | group_by: "year" %}
+    {%- for g in groups %}
+    <section class="year-group" id="y{{ g.name }}">
+      <h2 class="year">{{ g.name }}</h2>
+      <ol class="pubs">
+        {%- for p in g.items %}
+        {%- include pub.html pub=p tags=true %}
+        {%- endfor %}
+      </ol>
+    </section>
+    {%- endfor %}
+  </div>
+</div>
+<script src="{{ '/assets/js/publications.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>

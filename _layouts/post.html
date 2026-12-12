@@ -1,0 +1,76 @@
+---
+layout: default
+---
+{%- comment %} Reading time counts the text before the footnotes, without HTML tags (SVG attributes used to count as words). {% endcomment %}
+{%- assign words = content | split: '<div class="footnotes"' | first | strip_html | number_of_words: "auto" %}
+{%- assign minutes = words | plus: 199 | divided_by: 200 %}
+<article class="post h-entry wrap wrap--post">
+  <header class="post-head">
+    <h1 class="post-title p-name">{{ page.title }}</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span>{{ minutes }} min read</span>
+      {%- if page.tags.size > 0 %}<span class="post-tags">{{ page.tags | join: ", " }}</span>{% endif %}
+    </p>
+  </header>
+
+  <div class="post-layout">
+    <nav class="toc" aria-label="Table of contents" data-toc="{{ page.toc | default: true }}" hidden>
+      <details open>
+        <summary>Contents</summary>
+        <div class="toc-list"></div>
+      </details>
+    </nav>
+    <div class="post-body e-content">
+{%- comment %} A footnote marker that directly follows another one ("[^a][^b]") gets .cite-next, so the CSS can put a
+    comma between them without JavaScript; post.js then groups runs into 21,23 or 21–23. {% endcomment %}
+{{ content | replace: '</sup><sup id="fnref:', '</sup><sup class="cite-next" id="fnref:' }}
+    </div>
+  </div>
+
+  <footer class="post-footer">
+    {%- if page.cite != false %}
+    <details class="cite">
+      <summary>Cite this post</summary>
+      <pre>@misc{% raw %}{{% endraw %}yu{{ page.date | date: "%Y" }}{{ page.slug | split: "-" | first }},
+  title  = {% raw %}{{% endraw %}{{ page.title }}{% raw %}}{% endraw %},
+  author = {Yu, Wenchao},
+  year   = {% raw %}{{% endraw %}{{ page.date | date: "%Y" }}{% raw %}}{% endraw %},
+  month  = {{ page.date | date: "%b" | downcase }},
+  url    = {% raw %}{{% endraw %}{{ page.url | absolute_url }}{% raw %}}{% endraw %},
+  note   = {Blog post}
+}</pre>
+    </details>
+    {%- endif %}
+    {%- comment %} Neighbours come from the published list, so a local --drafts build does not link to drafts. {% endcomment %}
+    {%- include published-posts.html %}
+    {%- assign older = nil %}{% assign newer = nil %}
+    {%- for p in published %}
+      {%- if p.url == page.url %}
+        {%- if forloop.index0 > 0 %}{% assign j = forloop.index0 | minus: 1 %}{% assign newer = published[j] %}{% endif %}
+        {%- unless forloop.last %}{% assign k = forloop.index0 | plus: 1 %}{% assign older = published[k] %}{% endunless %}
+      {%- endif %}
+    {%- endfor %}
+    {%- if older or newer %}
+    <nav class="post-nav" aria-label="Adjacent posts">
+      {%- if older %}
+      <a class="prev" href="{{ older.url | relative_url }}"><span>Older</span>{{ older.title }}</a>
+      {%- endif %}
+      {%- if newer %}
+      <a class="next" href="{{ newer.url | relative_url }}"><span>Newer</span>{{ newer.title }}</a>
+      {%- endif %}
+    </nav>
+    {%- endif %}
+  </footer>
+</article>
+<script src="{{ '/assets/js/post.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+{%- comment %} kramdown turns $$…$$ into \(…\) and \[…\]; KaTeX renders them client-side.
+    Set `math: false` (or `math: true`) in the front matter to override the detection. {% endcomment %}
+{%- assign has_math = page.math %}
+{%- if has_math == nil %}{% if content contains "\(" or content contains "\[" %}{% assign has_math = true %}{% endif %}{% endif %}
+{%- if has_math %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/contrib/auto-render.min.js"></script>
+<script defer src="{{ '/assets/js/math.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}"></script>
+{%- endif %}

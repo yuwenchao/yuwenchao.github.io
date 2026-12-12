@@ -1,0 +1,55 @@
+<figure class="fig-loop">
+<svg viewBox="0 0 800 440" role="img" aria-labelledby="fig1-title" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;font-family:var(--serif)">
+  <title id="fig1-title">One memory item, with the four operations store, retrieve, edit and consolidate drawn around it as a loop</title>
+  <defs>
+    <marker id="fig1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/>
+    </marker>
+  </defs>
+  <!-- the loop, clockwise, with gaps where the operation labels sit -->
+  <g style="fill:none;stroke:var(--accent);stroke-width:1.5" marker-end="url(#fig1-arrow)">
+    <path d="M472 42 H580 A120 120 0 0 1 700 162 V175"/>
+    <path d="M700 265 V278 A120 120 0 0 1 580 398 H472"/>
+    <path d="M328 398 H220 A120 120 0 0 1 100 278 V265"/>
+    <path d="M100 175 V162 A120 120 0 0 1 220 42 H328"/>
+  </g>
+  <!-- operations -->
+  <g style="font-family:var(--mono);font-size:13px;letter-spacing:0.12em;fill:var(--accent)" text-anchor="middle">
+    <text x="400" y="46">STORE</text>
+    <text x="700" y="202">RETRIEVE</text>
+    <text x="400" y="403">EDIT</text>
+    <text x="100" y="202">CONSOLIDATE</text>
+  </g>
+  <g style="font-size:15px;fill:var(--ink-2)" text-anchor="middle">
+    <text x="400" y="70">admit by a test, not by the writer</text>
+    <text x="700" y="224">by task state;</text>
+    <text x="700" y="243">allowed to return nothing</text>
+    <text x="400" y="427">patch one item; credit per item</text>
+    <text x="100" y="224">learned; supersede,</text>
+    <text x="100" y="243">erase only on request</text>
+  </g>
+  <!-- the item -->
+  <rect x="250" y="118" width="300" height="204" rx="6" style="fill:var(--paper-2);stroke:var(--rule)"/>
+  <text x="270" y="142" style="font-family:var(--mono);font-size:11px;letter-spacing:0.14em;fill:var(--ink-3)">ONE MEMORY ITEM</text>
+  <g style="stroke:var(--rule);stroke-width:1">
+    <path d="M270 180 H530 M270 206 H530 M270 232 H530 M270 258 H530 M270 284 H530"/>
+  </g>
+  <g style="font-size:15.5px;font-weight:600;fill:var(--ink)">
+    <text x="270" y="170">procedure</text>
+    <text x="270" y="196">scope</text>
+    <text x="270" y="222">evidence</text>
+    <text x="270" y="248">provenance</text>
+    <text x="270" y="274">validity</text>
+    <text x="270" y="300">cost</text>
+  </g>
+  <g style="font-size:14px;fill:var(--ink-2)">
+    <text x="380" y="170">what to do</text>
+    <text x="380" y="196">where it applies</text>
+    <text x="380" y="222">outcomes it was part of</text>
+    <text x="380" y="248">who wrote it, from what</text>
+    <text x="380" y="274">last confirmed; expiry</text>
+    <text x="380" y="300">tokens to load</text>
+  </g>
+</svg>
+<figcaption>Figure 2. One memory item and the four operations that keep it right. The rule under each operation is the claim of its subsection.</figcaption>
+</figure>

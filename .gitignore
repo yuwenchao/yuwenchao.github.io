@@ -1,0 +1,20 @@
+# Jekyll build output and caches
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+# Ruby gems installed locally
+vendor/
+.bundle/
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+# Unpublished drafts and working notes (kept local)
+_drafts/
+_notes/
+# Claude Code local preview config
+.claude/
+
+# Local prototypes, never published
+lab/

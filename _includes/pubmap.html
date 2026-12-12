@@ -1,0 +1,38 @@
+{%- comment -%}
+The paper map: one square per paper for the last ten years, columns are years, colour is
+the topic of the paper's project (grey when the paper has no project).
+Pure Liquid + SVG; publications.js only dims squares when a filter is active.
+{%- endcomment -%}
+{%- assign mp = site.data.publications %}
+{%- assign myears = mp | map: "year" | sort %}
+{%- assign y1 = myears | last %}
+{%- assign y0 = y1 | minus: 9 %}
+{%- assign mgroups = mp | group_by: "year" %}
+{%- assign maxn = 0 %}
+{%- for g in mgroups %}
+  {%- assign gy = g.name | plus: 0 %}
+  {%- if gy >= y0 and g.items.size > maxn %}{% assign maxn = g.items.size %}{% endif %}
+{%- endfor %}
+{%- assign cw = 18 %}{% assign dh = 15 %}{% assign dot = 12 %}
+{%- assign w = cw | times: 10 | minus: cw | plus: dot %}
+{%- assign gh = maxn | times: dh %}
+{%- assign h = gh | plus: 14 %}
+{%- assign i = 0 %}
+<svg class="pubmap" viewBox="0 0 {{ w }} {{ h }}" role="img" aria-label="Papers from {{ y0 }} to {{ y1 }}, one square per paper, colored by topic">
+{%- for y in (y0..y1) %}
+  {%- assign x = forloop.index0 | times: cw %}
+  {%- assign g = mgroups | where: "name", y | first %}
+  {%- if g %}
+    {%- for p in g.items reversed %}
+      {%- assign yy = maxn | minus: forloop.index | times: dh %}
+      {%- assign proj = site.data.projects | where: "id", p.project | first %}
+      {%- assign ptopics = "none" %}{% assign cls = "none" %}
+      {%- if proj %}{% assign cls = proj.topic %}{% assign ptopics = proj.topic %}{% for a in proj.also %}{% assign ptopics = ptopics | append: " " | append: a %}{% endfor %}{% endif %}
+      {%- assign i = i | plus: 1 %}
+  <a href="{{ '/publications/' | relative_url }}#{{ p.id }}" data-topics="{{ ptopics }}"><rect class="t-{{ cls }}" x="{{ x }}" y="{{ yy }}" width="{{ dot }}" height="{{ dot }}" rx="2" style="--i:{{ i }}"><title>{{ p.title | escape }} ({{ p.venue }})</title></rect></a>
+    {%- endfor %}
+  {%- endif %}
+  {%- assign ys = y | append: "" %}
+  <text x="{{ x | plus: 6 }}" y="{{ h }}" text-anchor="middle">’{{ ys | slice: 2, 2 }}</text>
+{%- endfor %}
+</svg>

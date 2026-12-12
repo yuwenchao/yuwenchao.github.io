@@ -1,0 +1,26 @@
+# Topics: the broad lines of work, in display order. A paper reaches a topic through its
+# project. Cluster colours live in assets/css/main.css as --t-<id> (light and dark).
+- id: temporal
+  name: Temporal and multimodal reasoning
+  short: Temporal
+  summary: "Time series with language and other modalities: event prediction, forecasting, explanation."
+- id: agents
+  name: Agentic AI and LLM systems
+  short: Agents
+  summary: Agents that plan, use tools and learn from experience; search, routing and knowledge for language models.
+- id: reliability
+  name: Reliable AI
+  short: Reliability
+  summary: Runtime monitoring of LLM agents; anomaly detection, robustness and privacy.
+- id: decisions
+  name: Imitation learning and decision making
+  short: Decisions
+  summary: Learning policies from imperfect, private and heterogeneous demonstrations.
+- id: graphs
+  name: Graph learning
+  short: Graphs
+  summary: Representation learning on evolving and attributed networks; robust and explainable GNNs; knowledge graphs.
+- id: mining
+  name: Data mining and representation learning
+  short: Mining
+  summary: Earlier work on text and social media mining and on deep representation learning.

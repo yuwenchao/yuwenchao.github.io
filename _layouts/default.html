@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+{%- include head.html %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{%- include header.html %}
+<main id="main">
+{{ content }}
+</main>
+{%- include footer.html %}
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+</body>
+</html>

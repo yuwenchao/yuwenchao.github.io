@@ -1,0 +1,17 @@
+{%- comment -%}
+The tag graph in the research sidebar. Built in assets/js/research.js from the tags of
+the presented papers: a node per tag used by at least two papers, an edge where two tags
+occur in the same paper, colours by the topic a tag occurs in most.
+{%- endcomment -%}
+<div class="graph" data-graph{% if include.href %} data-href="{{ include.href | relative_url }}"{% endif %}>
+  <canvas aria-label="Keywords of my papers drawn as a graph: a node per tag, an edge where two tags share a paper, colored by topic."></canvas>
+  <span class="graph-tip" hidden></span>
+</div>
+<script type="application/json" id="graph-data">{"topics": [
+{%- for t in site.data.topics %}{"id": {{ t.id | jsonify }}, "num": "{{ forloop.index | prepend: '0' | slice: -2, 2 }}", "name": {{ t.name | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+"papers": [
+{%- assign first = true %}
+{%- for p in site.data.publications %}
+  {%- assign proj = site.data.projects | where: "id", p.project | first %}
+  {%- if proj and p.tags.size > 0 %}{% unless first %},{% endunless %}{% assign first = false %}{"t": {{ proj.topic | jsonify }}, "a": {% if proj.also %}{{ proj.also | jsonify }}{% else %}[]{% endif %}, "k": {{ p.tags | jsonify }}}{% endif %}
+{%- endfor %}]}</script>

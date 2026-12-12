@@ -1,0 +1,4 @@
+{%- comment %} The posts to list: site.posts minus anything under _drafts/, which only exists in a local
+    `jekyll serve --drafts` build. Assign-in-include is visible to the including template. {% endcomment %}
+{%- assign published = "" | split: "" %}
+{%- for p in site.posts %}{% unless p.path contains "_drafts/" %}{% assign published = published | push: p %}{% endunless %}{% endfor %}
