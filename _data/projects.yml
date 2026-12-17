@@ -53,7 +53,7 @@
   name: Runtime anomaly detection for LLM agents
   topic: reliability
   also: [agents]
-  status: in progress
+  status: active
   lede: Catching an agent's errors while its trajectory unfolds, and improving the detector from feedback that arrives later.
   about: >-
     An agent's mistake rarely stays local; one bad step becomes the premise of the next. A

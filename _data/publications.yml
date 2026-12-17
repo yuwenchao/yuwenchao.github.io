@@ -13,10 +13,14 @@
 - id: seram
   title: "SERAM: Self-Evolving Runtime Anomaly Detection for LLM Agents"
   authors: "ChengAo Shen, Wenchao Yu, Jingchao Ni, Wei Cheng, Yanchi Liu, Haifeng Chen"
-  venue: "Under submission"
-  year: 2026
+  venue: "ICLR 2027"
+  year: 2027
   project: agent-reliability
   tags: [LLM agents, anomaly detection, retrieval]
+  selected: true
+  links:
+    paper: "https://openreview.net/forum?id=0QC9AVsz7e"
+  summary: "Agent steps are scored by light models over a behavior graph that learns from delayed feedback; the frozen LLM sees only the steps they are unsure of."
 
 - id: tacitflow
   title: "TacitFlow: Learning Workflow Representations for Tacit-Knowledge-Grounded Machine Learning Engineering Agents"
