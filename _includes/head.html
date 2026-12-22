@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {%- assign is_home = false %}{% if page.url == "/" %}{% assign is_home = true %}{% endif %}
-{%- if is_home %}{% assign title = site.title %}{% else %}{% assign title = page.title | append: " · " | append: site.title %}{% endif %}
+{%- if is_home %}{% assign title = site.title | append: " | " | append: page.tagline %}{% assign share_title = title %}{% else %}{% assign title = page.title | append: " | " | append: site.title %}{% assign share_title = page.title | default: site.title %}{% endif %}
 {%- assign desc = page.description | default: page.summary %}
 {%- if desc == nil or desc == "" %}
   {%- if page.layout == "post" %}{% assign desc = page.excerpt | strip_html | strip_newlines | truncate: 200 %}{% else %}{% assign desc = site.description %}{% endif %}
@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
-<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:title" content="{{ share_title | escape }}">
 <meta property="og:description" content="{{ desc | strip | escape }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ page.image | default: '/assets/img/wenchao-og.jpg' | absolute_url }}">
