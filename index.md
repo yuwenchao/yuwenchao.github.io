@@ -2,7 +2,7 @@
 layout: home
 title: Wenchao Yu
 # Follows the name in the browser tab and search results.
-tagline: "agentₜ₊₁ = reflectₜ(agentₜ, doingₜ)"
+tagline: "being := reflect(being, doing)"
 role: Senior Research Scientist, Google
 location: Mountain View, California
 ---
